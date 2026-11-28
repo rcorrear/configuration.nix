@@ -44,6 +44,10 @@
             credentialFiles.OP_SERVICE_ACCOUNT_TOKEN = config.services.onepassword-secrets.tokenFile;
             packages = [ pkgs._1password-cli ];
             secrets = {
+              API_SERVER_KEY = hermesSecret "Hermes remote API bearer token" {
+                item = "hermes-agent";
+                field = "api-server-key";
+              };
               MATRIX_ACCESS_TOKEN = hermesSecret "Matrix bot access token" {
                 item = "matrix-bot";
                 field = "hermes";
@@ -78,6 +82,10 @@
             model.default = "inception/mercury-2";
           };
           environment = {
+            API_SERVER_ENABLED = "true";
+            # Tailscale is trusted by the host firewall; do not open this port globally.
+            API_SERVER_HOST = "0.0.0.0";
+            API_SERVER_PORT = "8642";
             MATRIX_ENCRYPTION = "true";
             MATRIX_HOMESERVER = "https://matrix.org";
           };
