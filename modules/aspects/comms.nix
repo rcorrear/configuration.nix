@@ -13,6 +13,7 @@ _: {
           "fractal"
           "karere"
           "keybase-gui"
+          "legcord"
           "slack"
         ];
       in
