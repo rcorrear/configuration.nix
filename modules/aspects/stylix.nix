@@ -30,8 +30,8 @@ let
           enable = true;
           base16Scheme = themePath;
           fonts.monospace = {
-            name = "CaskaydiaCove Nerd Font Mono";
-            package = pkgs.nerd-fonts.caskaydia-cove;
+            name = "Maple Mono NF";
+            package = pkgs.maple-mono.NF;
           };
           polarity = "dark";
         }

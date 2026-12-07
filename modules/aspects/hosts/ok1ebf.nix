@@ -287,8 +287,6 @@ in
               image = wallpaper;
             };
 
-            stylix.targets.qt.enable = false;
-
             systemd = {
               services = {
                 cpupower-gui.wantedBy = lib.mkForce [ ];

@@ -17,7 +17,7 @@ _: {
           pkgs.gnome-tweaks
           pkgs.gnomeExtensions.caffeine
           pkgs.gnomeExtensions.gsconnect
-          pkgs.gnomeExtensions.tailscale-status
+          pkgs.gnomeExtensions.tailscale
           pkgs.gnomeExtensions.vitals
           pkgs.google-chrome
           pkgs.maestral
@@ -54,7 +54,7 @@ _: {
             enabled-extensions = with pkgs.gnomeExtensions; [
               caffeine.extensionUuid
               gsconnect.extensionUuid
-              tailscale-status.extensionUuid
+              tailscale.extensionUuid
               vitals.extensionUuid
             ];
           };
@@ -73,7 +73,6 @@ _: {
             pkgs.nixd
             pkgs.ntfs3g
             pkgs.nvd
-            pkgs.obsidian
             pkgs.podman-compose
             pkgs.podman-desktop
             pkgs.yt-dlp
