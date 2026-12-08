@@ -53,5 +53,6 @@
     };
     stylix.url = "github:danth/stylix";
     treefmt-nix.url = "github:numtide/treefmt-nix";
+    twindesk.url = "github:inukaasith/twindesk";
   };
 }

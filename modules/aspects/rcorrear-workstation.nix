@@ -1,4 +1,9 @@
-_: {
+{ inputs, ... }:
+{
+  flake-file.inputs.twindesk = {
+    url = "github:inukaasith/twindesk";
+  };
+
   den.aspects.rcorrear-workstation = {
     includes = [ ];
 
@@ -9,6 +14,7 @@ _: {
         ...
       }:
       let
+        system = pkgs.stdenv.hostPlatform.system;
         linuxDesktopPackages = [
           pkgs.desktop-file-utils
           pkgs.evolution
@@ -76,6 +82,9 @@ _: {
             pkgs.podman-compose
             pkgs.podman-desktop
             pkgs.yt-dlp
+          ]
+          ++ lib.optionals pkgs.stdenv.isLinux [
+            inputs.twindesk.packages.${system}.default
           ]
           ++ lib.optionals pkgs.stdenv.isLinux linuxDesktopPackages
           ++ lib.optionals pkgs.stdenv.isLinux linuxWorkstationPackages;

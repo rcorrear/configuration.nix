@@ -81,7 +81,21 @@ in
           {
             system.autoUpgrade.enable = false;
 
+            # The v4l2loopback module is only available after booting the new
+            # generation; don't let TwinDesk's camera unit fail activation
+            # when its control device is not present yet.
+            systemd.services.twindesk-vcam.unitConfig.ConditionPathExists = "/dev/v4l2loopback";
+
+            programs.twindesk = {
+              enable = true;
+              # Share input-device access across desktop users, rather than
+              # restricting TwinDesk's helper to one account's setgid wrapper.
+              inputGroups = true;
+              user = "rcorrear";
+            };
+
             imports = [
+              inputs.twindesk.nixosModules.twindesk
               ../../../hosts/nixos/ok1ebf/hardware.nix
               inputs.lanzaboote.nixosModules.lanzaboote
               inputs.niri-flake.nixosModules.niri
@@ -115,7 +129,9 @@ in
                 allowedTCPPorts = [
                   25565
                   38413
+                  47800
                 ];
+                allowedUDPPorts = [ 47801 ];
                 allowedUDPPortRanges = [
                   {
                     from = 1714;
