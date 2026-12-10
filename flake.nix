@@ -51,6 +51,7 @@
       url = "github:cachix/secretspec";
       flake = false;
     };
+    sekka.url = "git+https://github.com/bitemyapp/sekka?shallow=1";
     stylix.url = "github:danth/stylix";
     treefmt-nix.url = "github:numtide/treefmt-nix";
     twindesk.url = "github:inukaasith/twindesk";

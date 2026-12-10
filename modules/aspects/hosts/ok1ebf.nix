@@ -67,6 +67,7 @@ in
 
       OK1EBF = {
         includes = [
+          den.aspects.aizome
           den.aspects.cachix
           den.aspects.hermes-agent
           den.aspects.nix-caches
@@ -103,11 +104,9 @@ in
 
             environment = {
               gnome.excludePackages = [
-                pkgs.gnome-console
-              ]
-              ++ [
                 pkgs.epiphany
                 pkgs.geary
+                pkgs.gnome-console
                 pkgs.gnome-music
               ];
               systemPackages = [
